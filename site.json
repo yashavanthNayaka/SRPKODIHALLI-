@@ -1,8 +1,8 @@
 {
  "meta": {
   "version": "4.0",
-  "revision": "initial",
-  "updatedAt": ""
+  "revision": "20261210-102203-vjfjrdqyvw",
+  "updatedAt": "2026-12-10T10:22:05.084Z"
  },
  "settings": {
   "templeLat": null,
@@ -68,8 +68,8 @@
    "id": "seed0",
    "nameKn": "ಕಂಕಣ ಮಹೋತ್ಸವ",
    "nameEn": "Kankana Mahotsava",
-   "date": "",
-   "time": "",
+   "date": "2027-03-18",
+   "time": "04:51",
    "descKn": "",
    "descEn": "",
    "media": []
