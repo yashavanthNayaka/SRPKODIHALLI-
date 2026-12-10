@@ -1,12 +1,12 @@
 {
  "meta": {
   "version": "4.0",
-  "revision": "20261210-182104-zwhj6iuyut",
-  "updatedAt": "2026-12-10T18:21:05.141Z"
+  "revision": "20261210-182654-li0ref2htd",
+  "updatedAt": "2026-12-10T18:26:56.305Z"
  },
  "settings": {
-  "templeLat": null,
-  "templeLng": null,
+  "templeLat": 13.96206135743,
+  "templeLng": 76.81308,
   "templeMapsUrl": "https://maps.app.goo.gl/iwcrPia6FPJKo5xw5"
  },
  "slideshow": {

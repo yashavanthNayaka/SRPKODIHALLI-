@@ -1,0 +1,139 @@
+{
+ "meta": {
+  "version": "4.0",
+  "revision": "20261210-182104-zwhj6iuyut",
+  "updatedAt": "2026-12-10T18:21:05.141Z"
+ },
+ "settings": {
+  "templeLat": null,
+  "templeLng": null,
+  "templeMapsUrl": "https://maps.app.goo.gl/iwcrPia6FPJKo5xw5"
+ },
+ "slideshow": {
+  "photos": [
+   {
+    "id": "s0",
+    "src": "site/asset-04-2a15c0.webp",
+    "altKn": "ಶ್ರೀ ಕ್ಷೇತ್ರದ ದಿವ್ಯ ದರ್ಶನ",
+    "altEn": ""
+   },
+   {
+    "id": "s1",
+    "src": "site/asset-05-736760.jpg",
+    "altKn": "ಹೂವಿನ ಅಲಂಕಾರದಲ್ಲಿ ಮೂಲ ಮೂರ್ತಿ",
+    "altEn": ""
+   },
+   {
+    "id": "s2",
+    "src": "site/asset-06-6e52a0.jpg",
+    "altKn": "ದೇವಿಯ ವಿಶೇಷ ಅಲಂಕಾರ",
+    "altEn": ""
+   },
+   {
+    "id": "s3",
+    "src": "site/asset-07-bb3c02.jpg",
+    "altKn": "ಚಿನ್ನದ ಆಭರಣಗಳ ಅಲಂಕಾರ",
+    "altEn": ""
+   },
+   {
+    "id": "s4",
+    "src": "site/asset-08-302ba3.jpg",
+    "altKn": "ಮೂಲ ಮೂರ್ತಿಯ ದಿವ್ಯ ದರ್ಶನ",
+    "altEn": ""
+   },
+   {
+    "id": "s5",
+    "src": "site/asset-09-fe8e1d.jpg",
+    "altKn": "ದೇವಾಲಯದ ಉತ್ಸವದ ಕ್ಷಣಗಳು",
+    "altEn": ""
+   },
+   {
+    "id": "s6",
+    "src": "site/asset-10-781c94.jpg",
+    "altKn": "ಪೂಜಾ ಕಾರ್ಯಕ್ರಮದ ದೃಶ್ಯ",
+    "altEn": ""
+   }
+  ],
+  "audio": {
+   "src": "site/asset-11-2a4afd.mp3",
+   "title": ""
+  }
+ },
+ "temples": [],
+ "places": [],
+ "events": [],
+ "notices": [],
+ "jatra": [
+  {
+   "id": "seed0",
+   "nameKn": "ಕಂಕಣ ಮಹೋತ್ಸವ",
+   "nameEn": "Kankana Mahotsava",
+   "date": "",
+   "time": "",
+   "descKn": "",
+   "descEn": "",
+   "media": []
+  },
+  {
+   "id": "seed1",
+   "nameKn": "ಚಿಕ್ಕ ಉತ್ಸವ",
+   "nameEn": "Chikka Utsava",
+   "date": "",
+   "time": "",
+   "descKn": "",
+   "descEn": "",
+   "media": []
+  },
+  {
+   "id": "seed2",
+   "nameKn": "ದೊಡ್ಡ ಮಹೋತ್ಸವ ಆರತಿಗಳು",
+   "nameEn": "Dodda Mahotsava Aarathigalu",
+   "date": "",
+   "time": "",
+   "descKn": "",
+   "descEn": "",
+   "media": []
+  },
+  {
+   "id": "seed3",
+   "nameKn": "ಕಲ್ಲುಗಾಲಿ ರಥೋತ್ಸವ (ತೇರು)",
+   "nameEn": "Kallugali Rathotsava (Theru)",
+   "date": "",
+   "time": "",
+   "descKn": "",
+   "descEn": "",
+   "media": []
+  },
+  {
+   "id": "seed4",
+   "nameKn": "ಮೊದಲ ಸಿಡಿ ಬೆಳ್ಳಿ ಆನೆ ಅಂಬಾರಿ ಉತ್ಸವ",
+   "nameEn": "Modala Sidi Belli Aane Ambari Utsava",
+   "date": "",
+   "time": "",
+   "descKn": "",
+   "descEn": "",
+   "media": []
+  },
+  {
+   "id": "seed5",
+   "nameKn": "ಅಗ್ನಿಗೊಂಡ, ಬಣ್ಣದ ಆನೆ ಅಂಬಾರಿ ಉತ್ಸವ",
+   "nameEn": "Agnikunda, Bannada Aane Ambari Utsava",
+   "date": "",
+   "time": "",
+   "descKn": "",
+   "descEn": "",
+   "media": []
+  },
+  {
+   "id": "seed6",
+   "nameKn": "ಓಕಳಿ, ಕಂಕಣ ವಿಸರ್ಜನೆ, ಮೈಲಾರ ಸೇವೆ ಮಹಾ ಮಂಗಳಾರತಿ",
+   "nameEn": "Okali, Kankana Visarjane, Mailara Seve Maha Mangalarathi",
+   "date": "",
+   "time": "",
+   "descKn": "",
+   "descEn": "",
+   "media": []
+  }
+ ],
+ "gallery": []
+}
