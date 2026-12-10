@@ -1,8 +1,8 @@
 {
  "meta": {
   "version": "4.0",
-  "revision": "20261210-144126-wvre2i0imp",
-  "updatedAt": "2026-12-10T14:41:27.121Z"
+  "revision": "20261210-144812-imoxed97yr",
+  "updatedAt": "2026-12-10T14:48:13.203Z"
  },
  "settings": {
   "templeLat": null,
@@ -65,8 +65,8 @@
    "kind": "temple",
    "nameKn": "ಕಾಟಮಹಾಲಿಂಗೇಶ್ವರ, ನೆರಳಹಳ್ಳ {ಕೋಡಿಹಳ್ಳಿ }",
    "nameEn": "Katamahalingeshvara, Neralahalla {kodihalli }",
-   "locKn": "",
-   "locEn": "",
+   "locKn": "ನೆರಳಹಳ್ಳ {ಕೋಡಿಹಳ್ಳಿ }",
+   "locEn": "Neralahalla {kodihalli }",
    "historyKn": "",
    "historyEn": "",
    "lat": null,
