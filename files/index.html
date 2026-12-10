@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="application-version" content="4.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ಶ್ರೀ ಕ್ಷೇತ್ರ ಕೋಡಿಹಳ್ಳಿ — ದೇವಾಲಯ, ಹಬ್ಬಗಳು, ಕಾರ್ಯಕ್ರಮಗಳು, ವೀಡಿಯೊಗಳು ಮತ್ತು ಫೋಟೋಗಳು.">
+<title>ಶ್ರೀ ಕ್ಷೇತ್ರ ಕೋಡಿಹಳ್ಳಿ | Shree Kshetra Kodihally</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&family=Noto+Serif+Kannada:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="v4.css">
+</head>
+<body>
+
+<header class="topbar"><div class="nav">
+<div class="brand-mini" data-i18n="shortBrand">ಶ್ರೀ ಕ್ಷೇತ್ರ ಕೋಡಿಹಳ್ಳಿ</div>
+<div class="navright"><div class="lang"><button id="knBtn" class="active" onclick="setLang('kn')">ಕನ್ನಡ</button><button id="enBtn" onclick="setLang('en')">English</button></div></div>
+</div></header>
+<main>
+<section class="hero"><div class="hero-inner">
+<div class="heritage-title" data-i18n="heritage">ನಮ್ಮೂರ ಗತವೈಭವ</div><div class="eyebrow" data-i18n="welcome">ಭಕ್ತಿಪೂರ್ವಕ ಸ್ವಾಗತ</div>
+<h1 data-i18n="temple">ಶ್ರೀ ರೇಣುಕಾಪರಮೇಶ್ವರಿ (ಕೋಡಿಹಳ್ಳಮ್ಮ)</h1>
+<h2 data-i18n="village">ಶ್ರೀ ಕ್ಷೇತ್ರ ಕೋಡಿಹಳ್ಳಿ</h2>
+<p data-i18n="intro">ನಮ್ಮ ಊರಿನ ಹಬ್ಬಗಳು, ಕಾರ್ಯಕ್ರಮಗಳು, ವೀಡಿಯೊಗಳು, ಛಾಯಾಚಿತ್ರಗಳು ಮತ್ತು ಪ್ರಮುಖ ಪ್ರಕಟಣೆಗಳನ್ನು ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ ವೀಕ್ಷಿಸಿ.</p>
+<div class="hero-actions"><a class="primary" href="#events" data-i18n="seeEvents">ಮುಂಬರುವ ಕಾರ್ಯಕ್ರಮಗಳು</a><a class="secondary" href="#videos" data-i18n="seeVideos">ವೀಡಿಯೊಗಳನ್ನು ವೀಕ್ಷಿಸಿ</a><a class="secondary" id="directionsBtn" href="https://maps.app.goo.gl/iwcrPia6FPJKo5xw5" target="_blank" rel="noopener noreferrer" data-i18n="locationBtn">📍 ಸ್ಥಳದ ದಾರಿ</a></div>
+</div></section>
+
+<section class="nearby-section" id="nearbyMustVisit" aria-label="Nearby must visit places">
+ <div class="nearby-head"><h2 class="hero-nearby-section-title" data-i18n="nearbyTitle">📍 Nearby Must Visit Places</h2></div>
+ <p class="hero-nearby-section-subtitle" data-i18n="nearbySub">Explore temples and special places around Shree Kshetra Kodihally.</p>
+ <div id="nearbyPlacesList"><div class="nearby-empty">📍 No places added yet.<br>New temples and places added by the admin will appear here.</div></div>
+</section>
+
+<section class="deity-showcase" aria-label="Temple deity photographs">
+  <div class="deity-heading"><span class="deity-kicker">ಶ್ರೀ ಕ್ಷೇತ್ರ ಕೋಡಿಹಳ್ಳಿ</span><h2 data-i18n="darshanTitle">ಅಮ್ಮನವರ ದಿವ್ಯ ದರ್ಶನ</h2></div>
+  <div class="deity-photos"><div class="deity-slideshow" id="deitySlideshow" aria-label="Temple photo slideshow"><img class="devotional-slide active" src="site/asset-04-2a15c0.webp" alt="ಶ್ರೀ ಕ್ಷೇತ್ರದ ದಿವ್ಯ ದರ್ಶನ"><img class="devotional-slide" src="site/asset-05-736760.jpg" alt="ಹೂವಿನ ಅಲಂಕಾರದಲ್ಲಿ ಮೂಲ ಮೂರ್ತಿ" loading="lazy"><img class="devotional-slide" src="site/asset-06-6e52a0.jpg" alt="ದೇವಿಯ ವಿಶೇಷ ಅಲಂಕಾರ" loading="lazy"><img class="devotional-slide" src="site/asset-07-bb3c02.jpg" alt="ಚಿನ್ನದ ಆಭರಣಗಳ ಅಲಂಕಾರ" loading="lazy"><img class="devotional-slide" src="site/asset-08-302ba3.jpg" alt="ಮೂಲ ಮೂರ್ತಿಯ ದಿವ್ಯ ದರ್ಶನ" loading="lazy"><img class="devotional-slide" src="site/asset-09-fe8e1d.jpg" alt="ದೇವಾಲಯದ ಉತ್ಸವದ ಕ್ಷಣಗಳು" loading="lazy"><img class="devotional-slide" src="site/asset-10-781c94.jpg" alt="ಪೂಜಾ ಕಾರ್ಯಕ್ರಮದ ದೃಶ್ಯ" loading="lazy"></div><div class="murti-audio" data-audio-control><button type="button" class="murti-play" aria-label="Play devotional audio">▶</button><span class="murti-time">0:00 / 0:00</span><input class="murti-progress" type="range" min="0" max="100" value="0" aria-label="Audio progress"></div></div>
+</section>
+
+<section class="section temples-section hidden" id="temples"><div class="wrap">
+ <div class="section-head"><div><h2 data-i18n="templesTitle">🛕 ದೇವಾಲಯಗಳು</h2><p data-i18n="templesSub">ದೇವಾಲಯಗಳ ಇತಿಹಾಸ, ಸ್ಥಳ ಮತ್ತು ಚಿತ್ರಗಳು</p></div></div>
+ <div class="temple-grid" id="templeList"></div>
+</div></section>
+
+<div class="wrap">
+<section class="section" id="events"><div class="section-head"><div><h2 data-i18n="eventsTitle">ಮುಂಬರುವ ಹಬ್ಬಗಳು ಮತ್ತು ಕಾರ್ಯಕ್ರಮಗಳು</h2><p data-i18n="eventsSub">ಮುಖ್ಯ ದಿನಾಂಕಗಳು ಮತ್ತು ಊರಿನ ವಿಶೇಷ ಕಾರ್ಯಕ್ರಮಗಳು</p></div><span class="badge" data-i18n="updates">ನವೀಕರಣಗಳು</span></div><div class="events" id="eventList"></div></section>
+<section class="section" id="announcements"><div class="section-head"><div><h2 data-i18n="noticeTitle">ಪ್ರಮುಖ ಪ್ರಕಟಣೆಗಳು</h2><p data-i18n="noticeSub">ಊರಿನ ಜನರಿಗೆ ಅಗತ್ಯವಾದ ಮಾಹಿತಿ</p></div></div><div id="noticeList"></div></section>
+<section class="section" id="videos"><div class="section-head"><div><h2 data-i18n="videoTitle">ವೀಡಿಯೊ ಸಂಗ್ರಹ</h2><p data-i18n="videoSub">ವೀಡಿಯೊಗಳನ್ನು ಇಲ್ಲಿ ವೀಕ್ಷಿಸಿ ಅಥವಾ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</p></div></div><div class="media-grid" id="videoList"></div></section>
+<section class="section" id="photos"><div class="section-head"><div><h2 data-i18n="photoTitle">ಫೋಟೋ ಸಂಗ್ರಹ</h2><p data-i18n="photoSub">ದೇವಾಲಯ, ಹಬ್ಬಗಳು ಮತ್ತು ನಮ್ಮ ಊರಿನ ನೆನಪುಗಳು</p></div></div><div class="media-grid" id="photoList"></div></section>
+</div>
+
+<section class="section v4-extra-section" id="festivalGallery"><div class="section-head"><div><h2 data-i18n="festivalTitle">🎊 ಹಬ್ಬದ ಗ್ಯಾಲರಿ</h2><p data-i18n="festivalSub">ಹಬ್ಬ ಮತ್ತು ಉತ್ಸವಗಳ ಚಿತ್ರಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳು</p></div></div><div class="v4-gallery" id="festivalGalleryList"></div></section>
+<section class="section v4-extra-section" id="decorationGallery"><div class="section-head"><div><h2 data-i18n="decorationTitle">🌸 ದೇವಾಲಯ ಅಲಂಕಾರ ಗ್ಯಾಲರಿ</h2><p data-i18n="decorationSub">ದೇವಾಲಯ ಮತ್ತು ದೇವಿಯ ಅಲಂಕಾರದ ಚಿತ್ರಗಳು</p></div></div><div class="v4-gallery" id="decorationGalleryList"></div></section>
+<section class="section v4-extra-section" id="dailyDarshan"><div class="section-head"><div><h2>🪔 ನಿತ್ಯ ದರ್ಶನ <span class="v4-en">· Daily Darshan</span></h2><p>ದಿನನಿತ್ಯದ ದರ್ಶನದ ಛಾಯಾಚಿತ್ರಗಳು</p></div></div><div class="v4-gallery" id="dailyDarshanGallery"></div></section>
+<section class="section v4-extra-section" id="weeklyPooja"><div class="section-head"><div><h2>🌺 ವಾರದ ಪೂಜೆ ದರ್ಶನ <span class="v4-en">· Weekly Pooja Darshan</span></h2><p>ವಾರದ ವಿಶೇಷ ಪೂಜೆ ಮತ್ತು ಅಲಂಕಾರದ ಚಿತ್ರಗಳು</p></div></div><div class="v4-gallery" id="weeklyPoojaGallery"></div></section>
+<section class="section v4-extra-section" id="jatraMahotsava"><div class="section-head"><div><h2>🎉 ಕೋಡಿಹಳ್ಳಿ ಜಾತ್ರಾ ಮಹೋತ್ಸವ</h2><p>Kodihally Jatra Mahotsava · ಉತ್ಸವಗಳ ವಿವರಗಳು ಮತ್ತು ದರ್ಶನ</p></div></div><div id="jatraPublicList" class="v4-jatra-list"></div></section>
+</main>
+<footer>
+<div class="footer-title" data-i18n="temple">ಶ್ರೀ ರೇಣುಕಾಪರಮೇಶ್ವರಿ (ಕೋಡಿಹಳ್ಳಮ್ಮ)</div>
+<div data-i18n="village">ಶ್ರೀ ಕ್ಷೇತ್ರ ಕೋಡಿಹಳ್ಳಿ</div>
+<span data-i18n="footer">ನಮ್ಮ ಊರು • ನಮ್ಮ ಸಂಸ್ಕೃತಿ • ನಮ್ಮ ಹೆಮ್ಮೆ</span>
+<div class="creator-social-box">
+<div class="creator-credit">Website created by <strong id="creatorSecretTrigger" role="button" tabindex="0" aria-label="Tap five times to open admin login">Yashavanth Nayaka</strong> <span class="creator-brand">PGT</span></div>
+<div class="social-heading">For temple-related videos, follow</div>
+<div class="social-links">
+<a href="https://www.instagram.com/pgt_edits?rpxt=NXpsbXg3bzlmaG8=" target="_blank" rel="noopener noreferrer">Instagram · PGT Edits</a>
+<a href="https://www.instagram.com/yashavanth.official?cplk=MXV3cGExOWZydzB4aA==" target="_blank" rel="noopener noreferrer">Instagram · Yashavanth Official</a>
+</div>
+</div>
+</footer>
+
+<!-- Detail page for a temple or nearby place (overlay, not a separate page) -->
+<section id="nearbyPlaceDetail" class="nearby-detail hidden" aria-live="polite">
+ <div class="nearby-detail-inner">
+  <button class="nearby-back" type="button" onclick="closeDetail()" id="detailBack">← Back</button>
+  <div id="nearbyPlaceDetailContent"></div>
+ </div>
+</section>
+
+<!-- Photo / video / YouTube viewer -->
+<div class="modal" id="mediaViewer"><div class="modal-box video-viewer-box">
+<div class="modal-head"><h2 id="mvTitle">Media</h2><button class="close" onclick="closeMedia()" aria-label="Close">×</button></div>
+<div id="mvStage" class="mv-stage"></div>
+<div class="viewer-actions">
+<button class="small-btn" id="mvLike" onclick="toggleLike()">♡ <span id="mvLikeLabel">Like</span></button>
+<a class="small-btn" id="mvDownload" download>⬇ Download</a>
+<button class="small-btn" id="mvPrev" onclick="stepMedia(-1)" aria-label="Previous">‹</button>
+<button class="small-btn" id="mvNext" onclick="stepMedia(1)" aria-label="Next">›</button>
+</div>
+</div></div>
+
+<!-- Admin panel (filled in by assets/admin.js after the five-tap login) -->
+<div class="modal" id="adminModal"><div class="modal-box admin-box">
+<div class="modal-head"><h2 data-i18n="adminTitle">ವೆಬ್‌ಸೈಟ್ ನಿರ್ವಹಣೆ</h2><button class="close" onclick="closeAdmin()" aria-label="Close">×</button></div>
+<div id="adminRoot"><p class="hint">Loading…</p></div>
+</div></div>
+
+<script src="app.js"></script>
+</body>
+</html>
