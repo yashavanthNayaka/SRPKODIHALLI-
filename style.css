@@ -20,7 +20,7 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,
 .lang button,.admin-btn{border-color:#514254;background:#1a1420;color:#f7f0e6}
 .lang button.active{background:var(--gold);color:#211726;border-color:var(--gold)}
 .admin-btn{color:var(--gold2)}
-.hero{min-height:590px;padding:86px 20px 70px;background:linear-gradient(90deg,rgba(13,9,17,.88),rgba(20,12,24,.60)),linear-gradient(0deg,rgba(16,13,22,.92),rgba(16,13,22,.10)),url("../media/site/asset-01-411b82.png") center 34%/cover no-repeat;}
+.hero{min-height:590px;padding:86px 20px 70px;background:linear-gradient(90deg,rgba(13,9,17,.88),rgba(20,12,24,.60)),linear-gradient(0deg,rgba(16,13,22,.92),rgba(16,13,22,.10)),url("site/asset-01-411b82.png") center 34%/cover no-repeat;}
 .hero:before,.hero:after{display:none}
 .hero-inner{max-width:850px}
 .eyebrow{color:var(--gold2);letter-spacing:3px}
@@ -87,7 +87,7 @@ body{font-family:'Noto Sans Kannada','DM Sans',system-ui,sans-serif;background:v
 .brand-mini{font-weight:800;color:var(--gold2);font-size:1.02rem}
 .lang button,.admin-btn{font-weight:800;border:1px solid #8e784e}
 .lang button.active{background:var(--gold);color:#17130b}
-.hero{min-height:570px;background:linear-gradient(180deg,rgba(5,9,8,.06),rgba(5,9,8,.34)),url('../media/site/asset-02-07699f.jpg') center 58%/cover no-repeat;background-position:center;background-size:cover}
+.hero{min-height:570px;background:linear-gradient(180deg,rgba(5,9,8,.06),rgba(5,9,8,.34)),url('site/asset-02-07699f.jpg') center 58%/cover no-repeat;background-position:center;background-size:cover}
 .hero-inner{max-width:900px;padding:25px 20px;text-shadow:0 3px 18px #000;background:rgba(5,11,8,.28);border:1px solid rgba(201,168,106,.28);border-radius:22px;backdrop-filter:blur(2px)}
 .eyebrow{display:inline-block;padding:8px 15px;border:1px solid #f0c66e88;border-radius:999px;background:#080d0bbb;color:#ffe5ad;font-weight:800;letter-spacing:1.5px}
 .hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.35;font-weight:800;color:#fff4d9;text-shadow:0 4px 22px #000,0 0 35px #000;margin:20px 0 8px}
@@ -207,7 +207,7 @@ footer{background:linear-gradient(180deg,#1b080e,#100508)!important;border-top:1
 @media(max-width:560px){.hero{min-height:620px!important;padding:48px 14px!important}.hero-inner{padding:42px 15px!important}.section{padding:48px 0!important}.hero h1{font-size:1.8rem!important}.hero-actions a{width:100%;text-align:center}}
 
 
-.hero{background-image:linear-gradient(90deg,rgba(20,5,8,.48),rgba(20,5,8,.18) 48%,rgba(20,5,8,.60)),linear-gradient(0deg,rgba(15,5,7,.82),rgba(15,5,7,.08) 58%,rgba(15,5,7,.28)),url("../media/site/asset-01-411b82.png")!important;background-position:center 42%!important;background-size:cover!important}
+.hero{background-image:linear-gradient(90deg,rgba(20,5,8,.48),rgba(20,5,8,.18) 48%,rgba(20,5,8,.60)),linear-gradient(0deg,rgba(15,5,7,.82),rgba(15,5,7,.08) 58%,rgba(15,5,7,.28)),url("site/asset-01-411b82.png")!important;background-position:center 42%!important;background-size:cover!important}
 .deity-showcase{padding:58px 22px 64px;background:radial-gradient(ellipse at top,#4a241b 0%,#1c0e10 55%,#0b0909 100%);border-top:1px solid #b88a42;border-bottom:1px solid #b88a42;text-align:center}
 .deity-heading{max-width:850px;margin:0 auto 28px}.deity-kicker{font-size:.78rem;letter-spacing:3px;color:#e8c77f;font-weight:800}
 .deity-heading h2{font-family:'Noto Serif Kannada',serif;color:#ffe2a0;font-size:clamp(1.7rem,4vw,2.65rem);margin:10px 0;text-shadow:0 3px 18px #000}
@@ -267,7 +267,7 @@ main{max-width:1120px;margin:auto;padding:0 22px 42px}
 
 /* User-provided Kodihally village entrance arch */
 .hero{
-  background-image:linear-gradient(180deg,rgba(3,14,10,.22) 0%,rgba(3,14,10,.48) 48%,rgba(3,14,10,.92) 100%),url("../media/site/asset-03-addedf.jpg") !important;
+  background-image:linear-gradient(180deg,rgba(3,14,10,.22) 0%,rgba(3,14,10,.48) 48%,rgba(3,14,10,.92) 100%),url("site/asset-03-addedf.jpg") !important;
   background-position:center 57% !important;
   background-size:cover !important;
   background-repeat:no-repeat !important;
@@ -307,7 +307,7 @@ main{max-width:1120px;margin:auto;padding:0 22px 42px}
 
 
 /* Full arch composition: heritage title in the sky, temple identity at the gateway, road visible below */
-.hero{position:relative!important;isolation:isolate;display:flex!important;align-items:stretch!important;justify-content:center!important;min-height:790px!important;height:790px!important;padding:0 18px!important;overflow:hidden!important;text-align:center!important;background-image:linear-gradient(180deg,rgba(5,10,8,.12) 0%,rgba(5,10,8,.08) 28%,rgba(5,10,8,.24) 66%,rgba(5,10,8,.08) 100%),url("../media/site/asset-02-07699f.jpg")!important;background-size:100% 100%!important;background-position:center center!important;background-repeat:no-repeat!important}
+.hero{position:relative!important;isolation:isolate;display:flex!important;align-items:stretch!important;justify-content:center!important;min-height:790px!important;height:790px!important;padding:0 18px!important;overflow:hidden!important;text-align:center!important;background-image:linear-gradient(180deg,rgba(5,10,8,.12) 0%,rgba(5,10,8,.08) 28%,rgba(5,10,8,.24) 66%,rgba(5,10,8,.08) 100%),url("site/asset-02-07699f.jpg")!important;background-size:100% 100%!important;background-position:center center!important;background-repeat:no-repeat!important}
 .hero:before,.hero:after{display:none!important}
 .hero-inner{position:relative!important;z-index:2!important;width:100%!important;max-width:900px!important;margin:0 auto!important;padding:28px 8px 0!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:0!important;background:transparent!important;border:0!important;border-radius:0!important;backdrop-filter:none!important;box-shadow:none!important;text-shadow:0 2px 9px #000,0 0 18px #000!important}
 .heritage-title{font-size:clamp(2rem,6vw,3.8rem)!important;font-weight:900!important;line-height:1.2!important;color:#ffe18a!important;text-shadow:0 2px 4px #271600,0 0 14px #000,0 0 24px #000!important;margin:0 auto 12px!important;letter-spacing:.5px!important}
@@ -431,7 +431,7 @@ footer{background:#07100c!important;border-top:1px solid #665638!important;color
   margin:14px auto 24px!important;padding:24px 16px!important;
   display:flex!important;align-items:flex-end!important;justify-content:center!important;
   border:1px solid rgba(211,174,102,.65)!important;border-radius:22px!important;overflow:hidden!important;
-  background-image:linear-gradient(180deg,rgba(3,12,8,.06) 0%,rgba(3,12,8,.12) 34%,rgba(3,12,8,.72) 100%),url("../media/site/asset-02-07699f.jpg")!important;
+  background-image:linear-gradient(180deg,rgba(3,12,8,.06) 0%,rgba(3,12,8,.12) 34%,rgba(3,12,8,.72) 100%),url("site/asset-02-07699f.jpg")!important;
   background-size:cover!important;background-position:center 61%!important;background-repeat:no-repeat!important;
   background-color:#07110b!important;box-shadow:0 18px 45px rgba(0,0,0,.28)!important;
 }

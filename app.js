@@ -168,7 +168,7 @@ function initHeroNearbySwipe(){
 
 /* ---------- admin entry: five taps on the creator name ---------- */
 function openAdmin(){$('adminModal').classList.add('open');if(window.KdhAdmin){window.KdhAdmin.show();return}
- const s=document.createElement('script');s.src='assets/admin.js?v=4.0';s.onload=()=>window.KdhAdmin.show();s.onerror=()=>{$('adminRoot').innerHTML='<p class="hint">Could not load the admin tools. Check your internet connection and try again.</p>'};document.head.appendChild(s)}
+ const s=document.createElement('script');s.src='admin.js?v=4.0';s.onload=()=>window.KdhAdmin.show();s.onerror=()=>{$('adminRoot').innerHTML='<p class="hint">Could not load the admin tools. Check your internet connection and try again.</p>'};document.head.appendChild(s)}
 function closeAdmin(){$('adminModal').classList.remove('open')}
 (function(){const t=$('creatorSecretTrigger');if(!t)return;let first=0,n=0;
  function tap(e){if(e)e.preventDefault();const now=Date.now();if(!first||now-first>5000){first=now;n=1;return}n++;if(n>=5){first=0;n=0;openAdmin()}}
@@ -179,6 +179,6 @@ function closeAdmin(){$('adminModal').classList.remove('open')}
 window.Kdh={getSite:()=>SITE,setSite:d=>{SITE=normalize(d);renderAll()},renderAll,previews,setAdminMode:v=>{ADMIN_MODE=!!v;renderAll()},esc,pick,src,ytId,validLL,haversineKm,distKm,fmtKm,num,todayStr,lang:()=>lang,L};
 async function boot(){
  initHeroNearbySwipe();
- try{const r=await fetch('data/site.json?cb='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);SITE=normalize(await r.json())}catch(e){console.warn('Could not load data/site.json — showing the built-in page only.',e);SITE=normalize(null)}
+ try{const r=await fetch('site.json?cb='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);SITE=normalize(await r.json())}catch(e){console.warn('Could not load data/site.json — showing the built-in page only.',e);SITE=normalize(null)}
  setLang(lang);openFromHash()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();

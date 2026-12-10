@@ -13,49 +13,49 @@
   "photos": [
    {
     "id": "s0",
-    "src": "media/site/asset-04-2a15c0.webp",
+    "src": "site/asset-04-2a15c0.webp",
     "altKn": "ಶ್ರೀ ಕ್ಷೇತ್ರದ ದಿವ್ಯ ದರ್ಶನ",
     "altEn": ""
    },
    {
     "id": "s1",
-    "src": "media/site/asset-05-736760.jpg",
+    "src": "site/asset-05-736760.jpg",
     "altKn": "ಹೂವಿನ ಅಲಂಕಾರದಲ್ಲಿ ಮೂಲ ಮೂರ್ತಿ",
     "altEn": ""
    },
    {
     "id": "s2",
-    "src": "media/site/asset-06-6e52a0.jpg",
+    "src": "site/asset-06-6e52a0.jpg",
     "altKn": "ದೇವಿಯ ವಿಶೇಷ ಅಲಂಕಾರ",
     "altEn": ""
    },
    {
     "id": "s3",
-    "src": "media/site/asset-07-bb3c02.jpg",
+    "src": "site/asset-07-bb3c02.jpg",
     "altKn": "ಚಿನ್ನದ ಆಭರಣಗಳ ಅಲಂಕಾರ",
     "altEn": ""
    },
    {
     "id": "s4",
-    "src": "media/site/asset-08-302ba3.jpg",
+    "src": "site/asset-08-302ba3.jpg",
     "altKn": "ಮೂಲ ಮೂರ್ತಿಯ ದಿವ್ಯ ದರ್ಶನ",
     "altEn": ""
    },
    {
     "id": "s5",
-    "src": "media/site/asset-09-fe8e1d.jpg",
+    "src": "site/asset-09-fe8e1d.jpg",
     "altKn": "ದೇವಾಲಯದ ಉತ್ಸವದ ಕ್ಷಣಗಳು",
     "altEn": ""
    },
    {
     "id": "s6",
-    "src": "media/site/asset-10-781c94.jpg",
+    "src": "site/asset-10-781c94.jpg",
     "altKn": "ಪೂಜಾ ಕಾರ್ಯಕ್ರಮದ ದೃಶ್ಯ",
     "altEn": ""
    }
   ],
   "audio": {
-   "src": "media/site/asset-11-2a4afd.mp3",
+   "src": "site/asset-11-2a4afd.mp3",
    "title": ""
   }
  },

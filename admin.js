@@ -1,6 +1,6 @@
 /* Shree Kshetra Kodihally — V4.0 admin panel (loaded only after the five-tap login).
-   Edits a draft of data/site.json in the browser, then publishes it to your GitHub repository
-   (one commit = backup of the old data + new media + new data/site.json). Hosting redeploys from GitHub.
+   Edits a draft of site.json in the browser, then publishes it to your GitHub repository
+   (one commit = backup of the old data + new media + new site.json). Hosting redeploys from GitHub.
    Nothing is stored on any third-party server. */
 (function(){
 'use strict';
@@ -65,7 +65,7 @@ function fullNormalize(d){d=d&&typeof d==='object'?d:{};const a=k=>Array.isArray
 function touch(){S.dirty=true;K.setSite(S.draft);refreshBar();if(S.tab!=='publish')renderTab(true)}
 function refreshBar(){const d=$('admDirty');if(d)d.innerHTML=S.dirty?'<span class="adm-dirty">● '+L('Unpublished changes','ಪ್ರಕಟಿಸದ ಬದಲಾವಣೆಗಳಿವೆ')+'</span>':'<span class="adm-help">✓ '+L('No unpublished changes','ಎಲ್ಲವೂ ಪ್ರಕಟವಾಗಿದೆ')+'</span>';const f=$('admFab');if(f)f.classList.toggle('show',S.dirty&&!$('adminModal').classList.contains('open'));const pb=$('admPublishBtn');if(pb)pb.disabled=!S.dirty||S.busy}
 window.addEventListener('beforeunload',e=>{if(S.dirty){e.preventDefault();e.returnValue=''}});
-function referenced(d){return new Set((JSON.stringify(d).match(/media\/uploads\/[^"\\]+/g)||[]))}
+function referenced(d){return new Set((JSON.stringify(d).match(/uploads\/[^"\\]+/g)||[]))}
 function parseCoords(t){t=String(t||'').trim();if(!t)return null;let m;
  const ok=(a,b)=>K.validLL(+a,+b)?[+a,+b]:null;
  if((m=t.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/)))return ok(m[1],m[2]);
@@ -80,7 +80,7 @@ async function compress(file,edge){
  const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});const s=Math.min(1,edge/Math.max(bmp.width,bmp.height));
  const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
  return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('Could not process this image')),'image/jpeg',.82))}
-function newPath(folder,ext){const d=new Date(),p=n=>String(n).padStart(2,'0');return `media/uploads/${folder}/${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}-${uid()}.${ext}`}
+function newPath(folder,ext){const d=new Date(),p=n=>String(n).padStart(2,'0');return `uploads/${folder}/${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}-${uid()}.${ext}`}
 function toast(text,kind){const h=$('admMsg');if(!h)return;h.innerHTML=text?`<div class="adm-msg ${kind||''}">${text}</div>`:'';if(text&&h.scrollIntoView)h.scrollIntoView({block:'nearest'})}
 /* Turns chosen files into media entries (images are resized; videos are size-checked). */
 async function ingest(files,folder,opts={}){
@@ -214,14 +214,14 @@ async function publish(){
   const ref=await api(`${R()}/git/ref/heads/${encodeURIComponent(branch)}`),head=ref.object.sha;
   const hc=await api(`${R()}/git/commits/${head}`);
   logLine('Checking nobody changed the website data in the meantime…');
-  const curText=await readFile('data/site.json',head);let curRev='';try{curRev=JSON.parse(curText).meta.revision||''}catch(e){}
+  const curText=await readFile('site.json',head);let curRev='';try{curRev=JSON.parse(curText).meta.revision||''}catch(e){}
   if(curText&&curRev!==S.baseRevision)throw new Error('The website data was changed somewhere else after you opened the admin panel (current revision “'+curRev+'”). Nothing was published. Reload the page, open admin again and redo your last edits.');
   const stamp=new Date().toISOString().replace(/\..+/,'').replace(/[-:]/g,'').replace('T','-');const tree=[];
   if(curText){logLine('Backing up the current website data → backups/site-'+stamp+'.json');tree.push(await blobEntry(`backups/site-${stamp}.json`,curText))}
   const used=referenced(S.draft);let n=0;
   for(const[path,{blob}]of S.pending){if(!used.has(path))continue;n++;logLine(`Uploading ${path} (${(blob.size/1024).toFixed(0)} KB)…`);tree.push(await blobEntry(path,blob,true))}
   const rev=stamp+'-'+uid();S.draft.meta={version:'4.0',revision:rev,updatedAt:new Date().toISOString()};const text=JSON.stringify(S.draft,null,1);
-  tree.push(await blobEntry('data/site.json',text));
+  tree.push(await blobEntry('site.json',text));
   const bk=await listBackups(head);const old=bk.slice(0,Math.max(0,bk.length-(MAX_BACKUPS-1)));old.forEach(nm=>tree.push({path:'backups/'+nm,mode:'100644',type:'blob',sha:null}));
   logLine('Creating the commit…');
   const nt=await api(`${R()}/git/trees`,{method:'POST',body:{base_tree:hc.tree.sha,tree}});
@@ -233,7 +233,7 @@ async function publish(){
  }catch(e){S.busy=false;S.liveState='failed';logLine('✖ '+(e.message||e));toast('<b>Publishing failed — nothing was changed on the website.</b><br>'+esc(e.message||String(e)),'err');refreshBar();renderTab()}}
 async function verifyLive(rev){
  for(let i=0;i<40;i++){
-  try{const r=await fetch('data/site.json?cb='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.meta&&j.meta.revision===rev){S.liveState='live';logLine('✔ Confirmed: the live website now serves your update.');renderTab();toast('<b>✅ Published and live.</b> Visitors now see your changes (they may need to refresh once).','ok');return}}}catch(e){}
+  try{const r=await fetch('site.json?cb='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.meta&&j.meta.revision===rev){S.liveState='live';logLine('✔ Confirmed: the live website now serves your update.');renderTab();toast('<b>✅ Published and live.</b> Visitors now see your changes (they may need to refresh once).','ok');return}}}catch(e){}
   if(i===0)logLine('Hosting is rebuilding the site (usually 30–90 seconds)…');await new Promise(r=>setTimeout(r,5000))}
  S.liveState='timeout';logLine('⚠ Saved to GitHub, but the live website has not shown the update yet.');renderTab();
  toast('<b>Saved to GitHub, but not confirmed live yet.</b> Hosting can take a few minutes. Press “Check again” below. If it never appears, see the troubleshooting section in PUBLISHING.md.','warn')}
@@ -300,7 +300,7 @@ function renderLogin(){
   catch(e){S.token=null;if(!e.status)return toast('<b>Could not reach GitHub.</b> Check your internet. Admin login only works on your real website address (https://…). It does not work inside a preview page or when index.html is opened as a file.','err');toast('<b>Could not connect.</b> '+esc(e.status===404?'Repository or branch not found (or the token has no access to it).':e.status===401?'GitHub rejected the token.':e.message),'err')}}}
 async function startSession(){
  toast('Loading your website data from GitHub…');
- try{const t=await readFile('data/site.json',S.repo.branch);if(t==null)throw new Error('data/site.json was not found in the repository — upload all V4.0 files first (see PUBLISHING.md).');S.baseText=t;S.draft=fullNormalize(JSON.parse(t));S.baseRevision=S.draft.meta.revision||''}
+ try{const t=await readFile('site.json',S.repo.branch);if(t==null)throw new Error('site.json was not found in the repository — upload all V4.0 files first (see PUBLISHING.md).');S.baseText=t;S.draft=fullNormalize(JSON.parse(t));S.baseRevision=S.draft.meta.revision||''}
  catch(e){S.token=null;S.unlocked=false;return toast('<b>Could not load data.</b> '+esc(e.message),'err')}
  S.unlocked=true;S.dirty=false;K.setAdminMode(true);K.setSite(S.draft);
  if(!$('admFab')){const f=document.createElement('button');f.id='admFab';f.className='adm-fab';f.type='button';f.textContent='● Publish changes';f.onclick=()=>{$('adminModal').classList.add('open');setTab('publish')};document.body.appendChild(f)}
