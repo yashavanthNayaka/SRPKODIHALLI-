@@ -26,7 +26,7 @@ const src=p=>!p?'':/^(https?:|blob:|data:)/.test(p)?p:(previews[p]||p);
 const pick=(o,k)=>{if(!o)return'';const kn=o[k+'Kn']||'',en=o[k+'En']||'';return lang==='kn'?(kn||en):(en||kn)};
 const locale=()=>lang==='kn'?'kn-IN':'en-IN';
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-function normalize(d){d=d&&typeof d==='object'?d:{};const arr=k=>Array.isArray(d[k])?d[k]:[];return{meta:d.meta||{},settings:d.settings||{},slideshow:{photos:(d.slideshow&&d.slideshow.photos)||[],audio:(d.slideshow&&d.slideshow.audio)||null},temples:arr('temples'),places:arr('places'),events:arr('events'),notices:arr('notices'),jatra:arr('jatra'),gallery:arr('gallery')}}
+function normalize(d){d=d&&typeof d==='object'?d:{};const arr=k=>Array.isArray(d[k])?d[k]:[];return{meta:d.meta||{},settings:d.settings||{},slideshow:{photos:(d.slideshow&&d.slideshow.photos)||[],audio:(d.slideshow&&d.slideshow.audio)||null},temples:arr('temples'),places:arr('places'),events:arr('events'),notices:arr('notices'),jatra:arr('jatra'),gallery:arr('gallery'),layout:(d.layout&&Array.isArray(d.layout.hidden))?d.layout:{hidden:[]},credits:(d.credits&&Array.isArray(d.credits.links))?d.credits:null}}
 const num=v=>(v===''||v==null||!isFinite(Number(v)))?null:Number(v);
 const validLL=(a,b)=>num(a)!=null&&num(b)!=null&&Math.abs(a)<=90&&Math.abs(b)<=180;
 function haversineKm(a,b,c,d){const R=6371,r=v=>v*Math.PI/180,dl=r(c-a),dn=r(d-b),x=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
@@ -86,7 +86,28 @@ function renderNearby(){
  const rows=SITE.places.map(p=>({p,d:distKm(p)})).sort((a,b)=>(a.d==null)-(b.d==null)||(a.d||0)-(b.d||0));
  host.innerHTML='<div class="nearby-name-list">'+rows.map(({p,d})=>`<button class="nearby-name-button" type="button" onclick="openDetail('place','${esc(p.id)}')"><span class="place-name">${p.kind==='tourist'?'🏞️':'🛕'} ${esc(pick(p,'name'))}</span><span class="place-right">${d!=null?`<span class="place-dist">${fmtKm(d)}</span>`:''}<span class="place-chevron" aria-hidden="true">›</span></span></button>`).join('')+'</div>'}
 function renderDirectionsBtn(){const s=SITE.settings||{};const a=$('directionsBtn');if(!a)return;if(validLL(s.templeLat,s.templeLng))a.href=`https://www.google.com/maps/dir/?api=1&destination=${s.templeLat},${s.templeLng}&travelmode=driving`;else if(s.templeMapsUrl)a.href=s.templeMapsUrl}
-function renderAll(){if(!SITE)return;lists&&Object.keys(lists).forEach(k=>delete lists[k]);renderEvents();renderNotices();renderGalleries();renderJatra();renderTemples();renderNearby();renderDirectionsBtn();setupDevotional()}
+const LAYOUT_ITEMS=[
+['btnEvents','Button: Upcoming events (top)','.hero-actions a[href="#events"]','Buttons'],
+['btnVideos','Button: Watch videos (top)','.hero-actions a[href="#videos"]','Buttons'],
+['btnDirections','Button: Location / directions (top)','#directionsBtn','Buttons'],
+['btnLang','Buttons: Kannada / English switch','.topbar .lang','Buttons'],
+['btnNearbyMore','Button: Nearby places "see all"','.nearby-slide-cta-wrap,.hero-nearby-controls','Buttons'],
+['secNearby','Section: Nearby Must Visit Places','#nearbyMustVisit','Sections'],
+['secDeity','Section: Divya Darshana slideshow & song','.deity-showcase','Sections'],
+['secTemples','Section: Temples','#temples','Sections'],
+['secEvents','Section: Events','#events','Sections'],
+['secNotices','Section: Announcements','#announcements','Sections'],
+['secVideos','Section: Video gallery','#videos','Sections'],
+['secPhotos','Section: Photo gallery','#photos','Sections'],
+['secFestival','Section: Festival gallery','#festivalGallery','Sections'],
+['secDecoration','Section: Temple decoration gallery','#decorationGallery','Sections'],
+['secDarshan','Section: Daily darshan','#dailyDarshan','Sections'],
+['secPooja','Section: Weekly pooja','#weeklyPooja','Sections'],
+['secJatra','Section: Jatra Mahotsava','#jatraMahotsava','Sections'],
+['footSocial','Footer: social / credit links','.social-heading,.social-links','Footer']];
+function applyLayout(){const hid=new Set((SITE.layout&&SITE.layout.hidden)||[]);LAYOUT_ITEMS.forEach(it=>{document.querySelectorAll(it[2]).forEach(el=>{const off=hid.has(it[0]);el.classList.toggle('kdh-off',off&&!ADMIN_MODE);el.classList.toggle('kdh-off-preview',off&&ADMIN_MODE)})})}
+function renderCredits(){const c=SITE.credits;const box=document.querySelector('.social-links');if(!box||!c)return;box.innerHTML='';c.links.forEach(l=>{if(!l||!/^https:\/\//i.test(l.url||''))return;const a=document.createElement('a');a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=l.label||l.url;box.appendChild(a)});const h=document.querySelector('.social-heading');if(h&&c.heading)h.textContent=c.heading}
+function renderAll(){if(!SITE)return;lists&&Object.keys(lists).forEach(k=>delete lists[k]);renderEvents();renderNotices();renderGalleries();renderJatra();renderTemples();renderNearby();renderDirectionsBtn();setupDevotional();renderCredits();applyLayout()}
 
 /* ---------- temple / place detail overlay ---------- */
 function mapsLinks(p){
@@ -168,7 +189,7 @@ function initHeroNearbySwipe(){
 
 /* ---------- admin entry: five taps on the creator name ---------- */
 function openAdmin(){$('adminModal').classList.add('open');if(window.KdhAdmin){window.KdhAdmin.show();return}
- const s=document.createElement('script');s.src='admin.js?v=4.0';s.onload=()=>window.KdhAdmin.show();s.onerror=()=>{$('adminRoot').innerHTML='<p class="hint">Could not load the admin tools. Check your internet connection and try again.</p>'};document.head.appendChild(s)}
+ const s=document.createElement('script');s.src='admin.js?v=4.1';s.onload=()=>window.KdhAdmin.show();s.onerror=()=>{$('adminRoot').innerHTML='<p class="hint">Could not load the admin tools. Check your internet connection and try again.</p>'};document.head.appendChild(s)}
 function closeAdmin(){$('adminModal').classList.remove('open')}
 (function(){const t=$('creatorSecretTrigger');if(!t)return;let first=0,n=0;
  function tap(e){if(e)e.preventDefault();const now=Date.now();if(!first||now-first>5000){first=now;n=1;return}n++;if(n>=5){first=0;n=0;openAdmin()}}
@@ -176,7 +197,7 @@ function closeAdmin(){$('adminModal').classList.remove('open')}
  const q=new URLSearchParams(location.search);if(q.get('admin')==='qr'){q.delete('admin');history.replaceState({},document.title,location.pathname+(q.toString()?'?'+q:'')+location.hash);window.addEventListener('load',openAdmin)}})();
 
 /* ---------- start ---------- */
-window.Kdh={getSite:()=>SITE,setSite:d=>{SITE=normalize(d);renderAll()},renderAll,previews,setAdminMode:v=>{ADMIN_MODE=!!v;renderAll()},esc,pick,src,ytId,validLL,haversineKm,distKm,fmtKm,num,todayStr,lang:()=>lang,L};
+window.Kdh={LAYOUT_ITEMS,getSite:()=>SITE,setSite:d=>{SITE=normalize(d);renderAll()},renderAll,previews,setAdminMode:v=>{ADMIN_MODE=!!v;renderAll()},esc,pick,src,ytId,validLL,haversineKm,distKm,fmtKm,num,todayStr,lang:()=>lang,L};
 async function boot(){
  initHeroNearbySwipe();
  try{const r=await fetch('site.json?cb='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);SITE=normalize(await r.json())}catch(e){console.warn('Could not load data/site.json — showing the built-in page only.',e);SITE=normalize(null)}

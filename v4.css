@@ -78,3 +78,6 @@
 
 /* Secret admin trigger: easier to tap five times on phones (no double-tap zoom, no text selection) */
 #creatorSecretTrigger{display:inline-block;padding:8px 3px;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+
+.kdh-off{display:none!important}
+.kdh-off-preview{opacity:.35;outline:2px dashed #c9a86a;outline-offset:-2px}

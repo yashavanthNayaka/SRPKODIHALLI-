@@ -5,7 +5,7 @@
 (function(){
 'use strict';
 const K=window.Kdh,$=id=>document.getElementById(id),esc=K.esc,L=(en,kn)=>K.lang()==='kn'?kn:en;
-const VAULT='kdhAdminVault',MAX_BACKUPS=40,MAX_VIDEO_MB=30,MAX_AUDIO_MB=15,MAX_SLIDES=20;
+const VAULT='kdhAdminVault',MAX_BACKUPS=40,MAX_VIDEO_MB=90,MAX_TOTAL_MB=150,MAX_AUDIO_MB=15,MAX_SLIDES=20;
 const KN_CONS={"ಕ":"k","ಖ":"kh","ಗ":"g","ಘ":"gh","ಙ":"ng","ಚ":"ch","ಛ":"chh","ಜ":"j","ಝ":"jh","ಞ":"ny","ಟ":"t","ಠ":"th","ಡ":"d","ಢ":"dh","ಣ":"n","ತ":"t","ಥ":"th","ದ":"d","ಧ":"dh","ನ":"n","ಪ":"p","ಫ":"ph","ಬ":"b","ಭ":"bh","ಮ":"m","ಯ":"y","ರ":"r","ಲ":"l","ವ":"v","ಶ":"sh","ಷ":"sh","ಸ":"s","ಹ":"h","ಳ":"l","ಱ":"r"};
 const KN_VOW={"ಅ":"a","ಆ":"a","ಇ":"i","ಈ":"i","ಉ":"u","ಊ":"u","ಋ":"ru","ಎ":"e","ಏ":"e","ಐ":"ai","ಒ":"o","ಓ":"o","ಔ":"au"};
 const KN_SIGN={"ಾ":"a","ಿ":"i","ೀ":"i","ು":"u","ೂ":"u","ೃ":"ru","ೆ":"e","ೇ":"e","ೈ":"ai","ೊ":"o","ೋ":"o","ೌ":"au"};
@@ -61,8 +61,8 @@ async function listBackups(ref){try{const l=await api(`${R()}/contents/backups?r
 function guessRepo(){const h=location.hostname;if(h.endsWith('.github.io')){const o=h.split('.')[0],p=location.pathname.split('/').filter(Boolean)[0];return{owner:o,name:p&&!/\.html?$/.test(p)?p:h,branch:'main'}}return{owner:'',name:'',branch:'main'}}
 
 /* ================= data helpers ================= */
-function fullNormalize(d){d=d&&typeof d==='object'?d:{};const a=k=>Array.isArray(d[k])?d[k]:[];d.meta=d.meta||{};d.settings=d.settings||{};d.slideshow=d.slideshow||{};d.slideshow.photos=Array.isArray(d.slideshow.photos)?d.slideshow.photos:[];d.slideshow.audio=d.slideshow.audio||null;['temples','places','events','notices','jatra','gallery'].forEach(k=>d[k]=a(k));return d}
-function touch(){S.dirty=true;K.setSite(S.draft);refreshBar();if(S.tab!=='publish')renderTab(true)}
+function fullNormalize(d){d=d&&typeof d==='object'?d:{};const a=k=>Array.isArray(d[k])?d[k]:[];d.meta=d.meta||{};d.settings=d.settings||{};d.slideshow=d.slideshow||{};d.slideshow.photos=Array.isArray(d.slideshow.photos)?d.slideshow.photos:[];d.slideshow.audio=d.slideshow.audio||null;d.layout=(d.layout&&Array.isArray(d.layout.hidden))?d.layout:{hidden:[]};['temples','places','events','notices','jatra','gallery'].forEach(k=>d[k]=a(k));return d}
+function touch(){S.dirty=true;K.setSite(S.draft);refreshBar();if(S.tab!=='publish'&&S.tab!=='layout'&&S.tab!=='credits')renderTab(true)}
 function refreshBar(){const d=$('admDirty');if(d)d.innerHTML=S.dirty?'<span class="adm-dirty">● '+L('Unpublished changes','ಪ್ರಕಟಿಸದ ಬದಲಾವಣೆಗಳಿವೆ')+'</span>':'<span class="adm-help">✓ '+L('No unpublished changes','ಎಲ್ಲವೂ ಪ್ರಕಟವಾಗಿದೆ')+'</span>';const f=$('admFab');if(f)f.classList.toggle('show',S.dirty&&!$('adminModal').classList.contains('open'));const pb=$('admPublishBtn');if(pb)pb.disabled=!S.dirty||S.busy}
 window.addEventListener('beforeunload',e=>{if(S.dirty){e.preventDefault();e.returnValue=''}});
 function referenced(d){return new Set((JSON.stringify(d).match(/uploads\/[^"\\]+/g)||[]))}
@@ -88,7 +88,7 @@ async function ingest(files,folder,opts={}){
  for(const f of files){
   try{
    if(f.type.startsWith('image/')){const blob=await compress(f,opts.edge||1600);const path=newPath(folder,'jpg');S.pending.set(path,{blob});K.previews[path]=URL.createObjectURL(blob);out.push({id:uid(),type:'image',src:path})}
-   else if(f.type.startsWith('video/')&&opts.video!==false){if(f.size>MAX_VIDEO_MB*1048576)throw new Error(`"${f.name}" is ${(f.size/1048576).toFixed(0)} MB. GitHub hosting works best under ${MAX_VIDEO_MB} MB — upload the video to YouTube and paste its link instead.`);const ext=(f.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'mp4';const path=newPath(folder,ext);S.pending.set(path,{blob:f});K.previews[path]=URL.createObjectURL(f);out.push({id:uid(),type:'video',src:path})}
+   else if(f.type.startsWith('video/')&&opts.video!==false){if(f.size>MAX_VIDEO_MB*1048576)throw new Error(`"${f.name}" is ${(f.size/1048576).toFixed(0)} MB. The limit is ${MAX_VIDEO_MB} MB per video (GitHub allows 100 MB per file). For a bigger or longer video, upload it to YouTube and paste its link instead.`);const ext=(f.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'mp4';const path=newPath(folder,ext);S.pending.set(path,{blob:f});K.previews[path]=URL.createObjectURL(f);out.push({id:uid(),type:'video',src:path})}
    else throw new Error(`"${f.name}": this file type is not allowed here.`)
   }catch(e){toast(esc(e.message||String(e)),'err')}
  }
@@ -192,6 +192,27 @@ function renderCrud(name){
  document.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const[i,d]=b.dataset.mv.split(':').map(Number),a=def.get(),j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];touch()})}
 
 /* ================= slideshow & music ================= */
+function renderLayout(){
+ const hid=new Set(S.draft.layout.hidden),groups=['Buttons','Sections','Footer'];
+ $('admBody').innerHTML=`<div class="adm-card"><h3>🧩 Layout & Buttons</h3><p class="adm-help">Tick = shown on the website. Untick = hidden from visitors. Hidden items look faded here. Then press <b>Publish</b>.</p>${groups.map(g=>`<h4 style="margin:14px 0 6px">${g}</h4>`+K.LAYOUT_ITEMS.filter(i=>i[3]===g).map(i=>`<label style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #4a3d28"><input type="checkbox" data-lk="${i[0]}" ${hid.has(i[0])?'':'checked'} style="width:22px;height:22px"> <span>${esc(i[1])}</span></label>`).join('')).join('')}<p class="adm-help" style="margin-top:12px">The creator name at the bottom cannot be hidden (it opens this admin).</p></div>`;
+ $('admBody').onchange=e=>{const c=e.target.closest('[data-lk]');if(!c)return;const h=new Set(S.draft.layout.hidden);c.checked?h.delete(c.dataset.lk):h.add(c.dataset.lk);S.draft.layout.hidden=[...h];touch()}}
+const DEF_CREDITS=[{label:'Instagram · PGT Edits',url:'https://www.instagram.com/pgt_edits?rpxt=NXpsbXg3bzlmaG8='},{label:'Instagram · Yashavanth Official',url:'https://www.instagram.com/yashavanth.official?cplk=MXV3cGExOWZydzB4aA=='}];
+function renderCredits(){
+ if(!S.draft.credits)S.draft.credits={heading:'For temple-related videos, follow',links:DEF_CREDITS.map(x=>({...x}))};
+ const c=S.draft.credits,ok=u=>/^https:\/\/[^\s]+\.[^\s]+/i.test(u);
+ $('admBody').innerHTML=`<div class="adm-card"><h3>🔗 Credits & Links (bottom of website)</h3><p class="adm-help">Add your YouTube channel here. Link must start with https://</p>
+ <div class="field"><label>Heading</label><input id="cr_head" value="${esc(c.heading||'')}"></div>
+ ${c.links.map((l,i)=>`<div class="adm-row" style="display:block"><div class="field"><label>Name</label><input data-cl="${i}:label" value="${esc(l.label)}"></div><div class="field"><label>Link (https://…)</label><input data-cl="${i}:url" value="${esc(l.url)}" autocapitalize="off"></div><div class="acts"><button class="adm-btn" data-cm="${i}:-1">↑</button><button class="adm-btn" data-cm="${i}:1">↓</button><button class="adm-btn danger" data-cd="${i}">Delete</button></div></div>`).join('')}
+ <div class="adm-inline" style="margin-top:12px"><button class="adm-btn primary" id="cr_yt">➕ Add YouTube channel</button><button class="adm-btn" id="cr_add">➕ Add another link</button></div><div id="crMsg"></div></div>`;
+ const body=$('admBody');
+ $('cr_head').oninput=e=>{c.heading=e.target.value;touch()};
+ body.oninput=e=>{const t=e.target.dataset&&e.target.dataset.cl;if(!t)return;const[i,k]=t.split(':');c.links[+i][k]=e.target.value.trim();const bad=c.links.some(l=>l.url&&!ok(l.url));$('crMsg').innerHTML=bad?'<div class="adm-msg warn">A link must start with https:// — links that do not will not be shown.</div>':'';touch()};
+ body.onclick=e=>{const m=e.target.closest('[data-cm]'),d=e.target.closest('[data-cd]');
+  if(m){const[i,s]=m.dataset.cm.split(':').map(Number),j=i+s;if(j<0||j>=c.links.length)return;[c.links[i],c.links[j]]=[c.links[j],c.links[i]];touch();renderCredits()}
+  else if(d){c.links.splice(+d.dataset.cd,1);touch();renderCredits()}
+  else if(e.target.id==='cr_yt'){c.links.push({label:'YouTube · Kodihally',url:'https://www.youtube.com/@'});touch();renderCredits()}
+  else if(e.target.id==='cr_add'){c.links.push({label:'',url:'https://'});touch();renderCredits()}};
+ body.onchange=null}
 function renderSlideshow(){
  const sl=S.draft.slideshow,au=sl.audio;
  $('admBody').innerHTML=`<div class="adm-card"><h3>🎞️ Divya Darshana slideshow (max ${MAX_SLIDES} photos)</h3><div class="adm-list">${sl.photos.map((p,i)=>`<div class="adm-row"><div style="display:flex;gap:10px;align-items:center">${thumbHtml({type:'image',src:p.src}).replace('class="th"','class="th" style="width:54px;height:42px;border-radius:8px;overflow:hidden;border:1px solid #665638"')}<b>Photo ${i+1}</b></div><div class="acts"><button class="adm-btn" data-m="${i}:-1">↑</button><button class="adm-btn" data-m="${i}:1">↓</button><button class="adm-btn danger" data-r="${i}">Remove</button></div></div>`).join('')||'<p class="adm-help">No slideshow photos.</p>'}</div>
@@ -208,7 +229,7 @@ function renderSlideshow(){
 function logLine(t){S.log.push(new Date().toLocaleTimeString()+'  '+t);let l=$('admLog');if(!l&&S.tab==='publish'&&$('admBody')){renderPublish();l=$('admLog')}if(l){l.textContent=S.log.join('\n');l.scrollTop=l.scrollHeight}}
 async function blobEntry(path,content,isBlob){const b=isBlob?await blobB64(content):b64(te.encode(content));const r=await api(`${R()}/git/blobs`,{method:'POST',body:{content:b,encoding:'base64'}});return{path,mode:'100644',type:'blob',sha:r.sha}}
 async function publish(){
- if(S.busy||!S.dirty)return;S.busy=true;S.log=[];S.liveState='working';refreshBar();renderTab();
+ if(S.busy||!S.dirty)return;{let tot=0;S.pending.forEach(v=>{tot+=(v.blob&&v.blob.size)||0});if(tot>MAX_TOTAL_MB*1048576){setTab('publish');return toast(`Too much new media at once (${(tot/1048576).toFixed(0)} MB). Publish in smaller parts (under ${MAX_TOTAL_MB} MB each time): remove some videos, press Publish, then add the rest.`,'err')}}S.busy=true;S.log=[];S.liveState='working';refreshBar();renderTab();
  try{
   const{owner,name,branch}=S.repo;logLine(`Connecting to GitHub (${owner}/${name}, branch ${branch})…`);
   const ref=await api(`${R()}/git/ref/heads/${encodeURIComponent(branch)}`),head=ref.object.sha;
@@ -266,7 +287,7 @@ function renderPublish(){
  $('forgetBtn').onclick=()=>{if(!confirm('Remove the saved GitHub key from this device? You will need your token again to log in.'))return;try{localStorage.removeItem(VAULT)}catch(e){}S.dirty=false;location.reload()}}
 
 /* ================= shell, tabs, login ================= */
-const TABS=[['events','📅 Events'],['notices','📢 Announcements'],['gallery','🖼️ Galleries'],['temples','🛕 Temples'],['places','📍 Nearby Places'],['jatra','🎉 Jatra'],['slideshow','🎞️ Slideshow & Music'],['publish','☁️ Publish & Backup']];
+const TABS=[['events','📅 Events'],['notices','📢 Announcements'],['gallery','🖼️ Galleries'],['temples','🛕 Temples'],['places','📍 Nearby Places'],['jatra','🎉 Jatra'],['slideshow','🎞️ Slideshow & Music'],['layout','🧩 Layout & Buttons'],['credits','🔗 Credits & Links'],['publish','☁️ Publish & Backup']];
 function renderPanel(){
  $('adminRoot').innerHTML=`<div class="adm-tabs" id="admTabs">${TABS.map(t=>`<button type="button" data-tab="${t[0]}" class="${S.tab===t[0]?'active':''}">${t[1]}</button>`).join('')}</div><div id="admMsg"></div><div id="admBody"></div>
  <div class="adm-bar"><div id="admDirty"></div><div class="adm-inline"><button class="adm-btn primary" id="admPublishBtn">🚀 Publish</button></div></div>`;
@@ -275,7 +296,7 @@ function renderPanel(){
 function setTab(t){S.tab=t;S.form=null;document.querySelectorAll('#admTabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));toast('');renderTab()}
 function renderTab(keepForm){
  if(!$('admBody'))return;if(keepForm&&S.form&&$('theForm'))return;
- const t=S.tab;if(DEFS[t])renderCrud(t);else if(t==='slideshow')renderSlideshow();else renderPublish()}
+ const t=S.tab;const bd=$('admBody');bd.oninput=bd.onclick=bd.onchange=null;if(DEFS[t])renderCrud(t);else if(t==='slideshow')renderSlideshow();else if(t==='layout')renderLayout();else if(t==='credits')renderCredits();else renderPublish()}
 function loginHtml(){
  const v=vaultGet();if(v){const wait=lockedFor();return `<div class="adm-card"><h3>🔐 Admin login</h3><p class="adm-help">Connected to <b>${esc(v.repo.owner)}/${esc(v.repo.name)}</b>. Enter your admin passcode.</p><div class="field"><label for="lg_pass">Passcode</label><input id="lg_pass" type="password" autocomplete="current-password"></div><div class="adm-inline"><button class="adm-btn primary" id="lg_go">Unlock</button><button class="adm-btn danger" id="lg_reset">Forget this device</button></div><div id="admMsg">${wait?`<div class="adm-msg err">Too many wrong attempts. Try again in ${Math.ceil(wait/1000)} s.</div>`:''}</div></div>`}
  const g=guessRepo();return `<div class="adm-card"><h3>🔐 First-time setup (once per device)</h3><p class="adm-help">The website is published through your GitHub repository. Create a <b>fine-grained personal access token</b> limited to <b>this one repository</b> with <b>Contents: Read and write</b>. Steps are in PUBLISHING.md. The token is encrypted with a passcode of your choice and never leaves this browser except to talk to GitHub.</p>
