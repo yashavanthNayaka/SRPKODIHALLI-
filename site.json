@@ -1,8 +1,8 @@
 {
  "meta": {
   "version": "4.0",
-  "revision": "20261210-182827-yyur7o4hfi",
-  "updatedAt": "2026-12-10T18:28:29.118Z"
+  "revision": "20261211-015950-92hfyy8y9w",
+  "updatedAt": "2026-12-11T01:59:51.428Z"
  },
  "settings": {
   "templeLat": 13.96206135743,
@@ -151,5 +151,25 @@
    "media": []
   }
  ],
- "gallery": []
+ "gallery": [],
+ "layout": {
+  "hidden": []
+ },
+ "credits": {
+  "heading": "For temple-related videos, follow",
+  "links": [
+   {
+    "label": "Instagram · PGT Edits",
+    "url": "https://www.instagram.com/pgt_edits?rpxt=NXpsbXg3bzlmaG8="
+   },
+   {
+    "label": "Instagram · Yashavanth Official",
+    "url": "https://www.instagram.com/yashavanth.official?cplk=MXV3cGExOWZydzB4aA=="
+   },
+   {
+    "label": "YouTube ·",
+    "url": "http://www.youtube.com/@Mr_YASHU_DAIRIES"
+   }
+  ]
+ }
 }
