@@ -1,8 +1,8 @@
 {
  "meta": {
   "version": "4.0",
-  "revision": "20261211-020500-8cz7clflbi",
-  "updatedAt": "2026-12-11T02:05:01.230Z"
+  "revision": "20261212-155026-dl26wrczrw",
+  "updatedAt": "2026-12-12T15:50:28.892Z"
  },
  "settings": {
   "templeLat": 13.96206135743,
@@ -135,7 +135,18 @@
    "media": []
   }
  ],
- "gallery": [],
+ "gallery": [
+  {
+   "id": "l7ut4jcu4e",
+   "cat": "weekly",
+   "type": "image",
+   "src": "uploads/gallery/20261212-212017-o9m4e9cr1p.jpg",
+   "yt": "",
+   "titleKn": "",
+   "titleEn": "",
+   "added": "2026-12-12T15:50:21.558Z"
+  }
+ ],
  "layout": {
   "hidden": [
    "secDecoration",
