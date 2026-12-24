@@ -1,8 +1,8 @@
 {
  "meta": {
   "version": "4.0",
-  "revision": "20261220-164147-xirevopt0o",
-  "updatedAt": "2026-12-20T16:41:48.072Z"
+  "revision": "20261224-143804-kk4ztw24g0",
+  "updatedAt": "2026-12-24T14:38:05.568Z"
  },
  "settings": {
   "templeLat": 13.96206135743,
@@ -77,7 +77,18 @@
   }
  ],
  "events": [],
- "notices": [],
+ "notices": [
+  {
+   "kind": "festival",
+   "titleKn": "ಸಂಕ್ರಾಂತಿ",
+   "titleEn": "Sankranti",
+   "descKn": "",
+   "descEn": "",
+   "until": "2026-12-14",
+   "media": [],
+   "id": "gjkqid1dm0"
+  }
+ ],
  "jatra": [
   {
    "id": "seed0",
